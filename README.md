@@ -1,70 +1,175 @@
-# Getting Started with Create React App
+# Expense Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive expense management web application built with React. Users can add income and expense transactions, view their current balance, track totals, review transaction history, and remove entries.
+
+**Live Demo:** Add your deployed link here  
+**Repository:** https://github.com/thorat-pratik/Expenses-tracker
+
+![Expense Tracker Preview](./screenshots/expense-tracker.png)
+
+> Add a screenshot at `screenshots/expense-tracker.png` to display it here.
+
+## Features
+
+- View the current account balance
+- Track total income and expenses
+- Add labeled transactions
+- Use positive amounts for income and negative amounts for expenses
+- Display transactions in a chronological history
+- Remove unwanted transactions
+- Indian Rupee (`₹`) formatting
+- Responsive and lightweight interface
+- Global state management using React Context
+
+## Technologies Used
+
+- React 17
+- React Hooks
+- React Context API
+- `useReducer`
+- JavaScript
+- CSS3
+- HTML5
+- Create React App
+- Material UI
+- Axios
+- Firebase
+- React Router
+
+> The dependencies may include additional libraries, but the core expense tracking functionality is implemented with React components, Context API, and a reducer.
+
+## How It Works
+
+The application calculates values from the transaction list:
+
+- **Balance:** Sum of all positive and negative transaction amounts
+- **Income:** Sum of all positive amounts
+- **Expenses:** Absolute sum of all negative amounts
+- **History:** Displays every transaction and supports deletion
+- **Transaction ID:** Generated randomly when a transaction is added
+
+State is managed through `GlobalState.js` and updated using `AppReducer.js`.
+
+```text
+src
+├── components
+│   ├── AddTransaction.js
+│   ├── Balance.js
+│   ├── Header.js
+│   ├── IncomeExpenses.js
+│   ├── Transaction.js
+│   └── TransactionList.js
+├── context
+│   ├── AppReducer.js
+│   └── GlobalState.js
+├── App.css
+├── App.js
+└── index.js
+```
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have Node.js and npm installed.
+
+- Node.js: https://nodejs.org/
+- npm: Included with Node.js
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/thorat-pratik/Expenses-tracker.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd Expenses-tracker
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm start
+```
+
+5. Open http://localhost:3000 in your browser.
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Runs the app in development mode.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the test suite in watch mode.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Creates an optimized production build in the `build` directory.
 
 ### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Exposes Create React App configuration files. This is a one-way operation.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Usage
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+1. Enter a descriptive label, such as **Salary** or **Groceries**.
+2. Enter an amount:
+   - Use a positive value for income, such as `50000`
+   - Use a negative value for an expense, such as `-2500`
+3. Select **Add transaction**.
+4. The balance, income, expense, and history sections update automatically.
+5. Move the pointer over a transaction to reveal the delete button.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Project Highlights
 
-## Learn More
+- Demonstrates component-based React development
+- Uses React Context to share application state
+- Uses `useReducer` for predictable state updates
+- Separates reusable UI components from global state logic
+- Formats financial values for Indian currency conventions
+- Uses conditional classes to distinguish income and expenses
+- Provides a clean, centered interface with responsive styling
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Possible Improvements
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Persist transactions in Firebase, local storage, or a database
+- Add authentication and user accounts
+- Add categories and category filters
+- Add monthly and yearly reports
+- Add charts and visual analytics
+- Improve form validation
+- Allow editing existing transactions
+- Add search and sorting
+- Add unit and integration tests
+- Improve accessibility and mobile layouts
+- Export transaction data as CSV or PDF
 
-### Code Splitting
+## Data Storage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Transactions are currently maintained in the application's in-memory React state. Therefore, they reset when the page is refreshed or the application restarts.
 
-### Analyzing the Bundle Size
+## Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Pratik Thorat**
 
-### Making a Progressive Web App
+- GitHub: https://github.com/thorat-pratik
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## License
 
-### Advanced Configuration
+No license is currently specified. Add an appropriate open-source license if you plan to distribute the project publicly.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project was created as a React expense tracking application and demonstrates state management, reusable components, financial calculations, and responsive UI development.
